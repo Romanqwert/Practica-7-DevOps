@@ -1,0 +1,25 @@
+name: Notificación a ntfy.sh
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar notificación a ntfy.sh
+        run: |
+          # 1. Capturamos la hora actual de RD (America/Santo_Domingo)
+          TIME=$(TZ="America/Santo_Domingo" date +'%d/%m/%Y %I:%M %p')
+          
+          # 2. Enviamos la notificación
+          # Usamos un solo bloque -d para el mensaje completo para evitar errores
+          curl \
+            -H "Title: Nuevos cambios en Main" \
+            -H "Tags: warning,cd" \
+            -d "👤 Subido por: ${{ github.actor }}
+          🇩🇴 Hora (RD): $TIME
+          🔗 Commit: ${{ github.event.head_commit.message }}" \
+            ntfy.sh/DevOps-P3-CONT

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hola Mundo - Status App</title>
+    <!-- MDB Kit (Material Design) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.css" rel="stylesheet"/>
+    <style>
+        body {
+            background-color: #f7f9fa;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+        .app-card {
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: none;
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+        }
+        .card-header-styled {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .status-box {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid #bdbdbd;
+        }
+        .status-box.success {
+            border-left-color: #00c851;
+            background-color: #f1fcf5;
+        }
+        .status-box.error {
+            border-left-color: #ff4444;
+            background-color: #fff5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container px-3">
+        <div class="d-flex justify-content-center">
+            <div class="card app-card">
+                <div class="card-header-styled">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="fas fa-satellite-dish me-2"></i> Hola Mundo
+                    </h3>
+                </div>
+                
+                <div class="card-body p-4 text-center">
+                    <i class="fab fa-python fa-4x text-primary mb-3"></i>
+                    
+                    <h4 class="card-title fw-bold text-dark mb-2">Servidor Activo (Flask)</h4>
+                    <p class="text-muted mb-4">
+                        Aplicación desplegada exitosamente con Docker Compose. Validando conexión a MySQL...
+                    </p>
+
+                    <hr class="mb-4">
+
+                    <h6 class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.85rem; letter-spacing: 1px;">Estado de Conexión a BD</h6>
+                    
+                    {% if connected %}
+                        <span class="badge rounded-pill badge-success px-4 py-2" style="font-size: 0.95rem;">
+                            <i class="fas fa-check-circle me-1"></i> Conectado
+                        </span>
+                        <div class="status-box success text-start">
+                            <i class="fas fa-info-circle text-success me-2"></i>
+                            <span class="text-dark small">{{ status }}</span>
+                        </div>
+                    {% else %}
+                        <span class="badge rounded-pill badge-danger px-4 py-2" style="font-size: 0.95rem;">
+                            <i class="fas fa-times-circle me-1"></i> Sin Conexión
+                        </span>
+                        <div class="status-box error text-start">
+                            <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                            <span class="text-danger small">{{ status }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="card-footer bg-white text-center text-muted py-3 border-top">
+                    <small><i class="fab fa-docker me-1"></i> Docker &bull; Material Design</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MDB Kit Scripts -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.js"></script>
+</body>
+</html>
